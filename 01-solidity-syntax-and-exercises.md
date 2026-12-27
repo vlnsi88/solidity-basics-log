@@ -237,3 +237,36 @@ contract Richman {
     }
 }
 ```
+# 📘 Solidity Cheat Sheet: `struct`, Brackets & Punctuation
+
+## 1. What `struct` Actually Is
+
+A `struct` is a custom record grouping **any number of fields** (1, 2, 10+) of **different types** under one name — similar to a form or registry card with named fields.
+
+```solidity
+struct Zombie {
+    string name;   // text field
+    uint dna;      // unsigned integer field
+    uint32 level;  // additional fields can be added as needed
+    bool ready;    // boolean flag (true / false)
+}
+```
+
+Instead of maintaining separate arrays for each field (which can easily go out of sync), all fields travel together as a single entry.
+
+## 2. Brackets & Punctuation Reference
+
+| Symbol | Role | Examples |
+| :--- | :--- | :--- |
+| `{ ... }` | Opens and closes a block or field list | `contract Name { ... }`, `function foo() { ... }`, `struct Zombie { ... }` |
+| `( ... )` | Inputs, conditions, return types, and calls | `function foo(uint _x)`, `_createZombie(_name, randDna)`, `require(...)`, `Zombie(_name, _dna)`, `returns (uint)` |
+| `[ ... ]` | Array type declaration or lookup by index/key | `Zombie[] public zombies;`, `zombies[_zombieId]`, `zombieToOwner[_zombieId]` |
+| `;` | Ends a single statement or declaration | `uint dnaDigits = 16;`, `require(...);`, `emit ...;`, `return ...;`, `import "...";`, fields inside `struct` |
+| `,` | Separates items inside `( ... )` | `(uint _zombieId, uint _targetDna)`, `(id, _name, _dna)` |
+
+## 3. Common Punctuation Rules
+
+- Inside `struct { ... }`, end every field declaration with `;` (not `,`).
+- Do **not** put `;` after the closing `}` of `contract`, `function`, or `struct`.
+- Inside `( ... )`, separate arguments with `,` and omit any trailing comma after the last item.
+- Use `=` to assign a value (`uint id = ...;`) and `==` to compare values (`require(msg.sender == zombieToOwner[_zombieId]);`).
