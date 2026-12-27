@@ -1,6 +1,6 @@
-## 🧟 CryptoZombies — Lesson 1: Making the Zombie Factory
+# 🧟 CryptoZombies — Lesson 1: Making the Zombie Factory
 
-**Progress:** `███████░░░░░░░░` **7 / 15** (Chapters 1–7 completed)
+**Progress:** `███████████████` 15/15 (Lesson 1 completed)
 
 ```solidity
 // Specifies the Solidity compiler version range (0.5.0 up to, not including, 0.6.0)
@@ -8,6 +8,10 @@ pragma solidity >=0.5.0 <0.6.0;
 
 // Main contract that stores zombie data and handles creating new zombies
 contract ZombieFactory {
+
+    // Notifies external apps/frontends whenever a new zombie is stored
+    event NewZombie(uint zombieId, string name, uint dna);
+
     // Number of digits that make up a zombie's DNA
     uint dnaDigits = 16;
 
@@ -23,11 +27,22 @@ contract ZombieFactory {
     // Dynamic array stored on-chain; `public` auto-generates a getter function to read entries
     Zombie[] public zombies;
 
-    // Public function to create a zombie; `memory` holds `_name` temporarily during execution,
-    // while `uint` is a value type and is passed by value automatically
-    function createZombie(string memory _name, uint _dna) public {
-        // start here
+    // Internal helper that appends a new Zombie to storage and emits its index as ID
+    function _createZombie(string memory _name, uint _dna) private {
+        uint id = zombies.push(Zombie(_name, _dna)) - 1;
+        emit NewZombie(id, _name, _dna);
+    }
+
+    // Read-only helper (`view`) that hashes `_str` and trims the result to 16 digits
+    function _generateRandomDna(string memory _str) private view returns (uint) {
+        uint rand = uint(keccak256(abi.encodePacked(_str)));
+        return rand % dnaModulus;
+    }
+
+    // Public entry point that derives DNA from `_name` and delegates storage to `_createZombie`
+    function createRandomZombie(string memory _name) public {
+        uint randDna = _generateRandomDna(_name);
+        _createZombie(_name, randDna);
     }
 }
 ```
-
