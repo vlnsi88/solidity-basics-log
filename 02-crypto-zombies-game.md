@@ -128,3 +128,22 @@ contract ZombieFeeding is ZombieFactory {
 
 }
 ```
+🧟 CryptoZombies — Lesson 2: Zombies Attack Their Victims
+
+Progress: ███████████████ 15/15 (Lesson 2 completed)
+Achievements: Upgraded Alan to Level 2 and added NoName (a CatZombie) to the army.
+
+What I Built & Covered
+
+• Ownership & state tracking: Mapped zombie IDs to owner addresses (zombieToOwner) and tracked per-address counts (ownerZombieCount) using msg.sender.
+• Input & access checks: Used require to restrict initial zombie creation and verify ownership (msg.sender == zombieToOwner[_zombieId]) before feeding.
+• Storage pointers & inheritance: Split logic across zombiefactory.sol and zombiefeeding.sol, switched _createZombie from private to internal so child contracts can call it, and accessed on-chain structs via storage references.
+• External contract calls: Declared KittyInterface, cast the external address into the interface type, called getKitty(_kittyId), and unpacked only the 10th return value (genes) using tuple destructuring (,,,,,,,,,kittyDna).
+• Species-specific DNA rule: Updated feedAndMultiply so feeding on kitties sets the last two DNA digits to 99 (producing a CatZombie).
+
+Smart Contract Auditing Notes
+
+• The industry has matured: Strong engineering teams routinely apply baseline defenses—role modifiers (onlyOwner, onlyAdmin), ReentrancyGuard, proper visibility (internal / private), and standard virtual-share or dust checks.
+• Surface-level bugs are no longer where most exploits live: Textbook issues like missing modifiers, naive spot-price oracle reads, basic cross-chain message desyncs, or simple single-call rounding errors are widely known and usually caught before deployment.
+• Exploits still happen because bugs moved deeper: Real vulnerabilities hide in multi-step state transitions, protocol composition across otherwise audited contracts, subtle business-logic assumptions, and updates that break older invariants.
+• Takeaway for my workflow: Reading code down to every type, scope, and state change matters more than skimming with checklists. Stateless fuzzing across isolated calls misses deep bugs; real value comes from building strong pattern recognition through audit reports and writing custom stateful invariants that test sequences of actions.
