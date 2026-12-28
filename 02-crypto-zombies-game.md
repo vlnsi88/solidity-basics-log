@@ -158,4 +158,45 @@ markdown
 - **Exploits still happen because bugs moved deeper:** Real vulnerabilities hide in multi-step state transitions, protocol composition across otherwise audited contracts, subtle business-logic assumptions, and updates that break older invariants.
 
 - **Takeaway for my workflow:** Reading code down to every type, scope, and state change matters more than skimming with checklists. Stateless fuzzing across isolated calls misses deep bugs; real value comes from building strong pattern recognition through audit reports and writing custom **stateful invariants** that test sequences of actions.
-Используйте код с осторожностью.
+
+  
+# 🗺️ Smart Contract Learning & Audit Roadmap
+
+Focus: **Solidity / EVM** first (paired with Foundry fuzzing & stateful invariants), then **Solana (Rust / Anchor)**.
+
+## 1. CryptoZombies — Selected Lessons
+
+### Core Solidity Track
+- [x] **Making the Zombie Factory** (15/15) — `struct`, arrays, `private` vs `public`, `view`, `keccak256`, `event` / `emit`
+- [x] **Zombies Attack Their Victims** (15/15) — `mapping`, `msg.sender`, `require`, `internal`, inheritance, `storage` pointers, interfaces & tuple unpacking
+- [ ] **Advanced Solidity Concepts** — `Ownable`, custom modifiers, `storage` struct packing (gas), `block.timestamp`, passing `storage` references
+- [ ] **Zombie Battle System** — `payable`, ETH transfers, on-chain pseudo-randomness limits (note: course uses Solidity `0.5.x` patterns like `SafeMath` and `.transfer`)
+- [ ] **ERC721 & Crypto-Collectibles** — `balanceOf`, `ownerOf`, `approve`, `transferFrom` mechanics
+- [ ] **App Front-ends & Web3.js** *(skim only)* — ABI, event listening, read vs state-changing calls (skip memorizing legacy `Web3.js` API)
+
+### Advanced Solidity Track
+- [ ] **How to Build an Oracle — Part 1** — off-chain data request via `event`
+- [ ] **How to Build an Oracle — Part 2** — callback flow & caller access control
+- [ ] **How to Build an Oracle — Part 3** — matching `requestId` and preventing replay
+
+### Chainlink Track
+- [ ] **Data Feeds and Computation** — `AggregatorV3Interface`, `decimals`, tuple unpacking, async VRF flow (cross-check modern interfaces against Chainlink docs)
+
+### Optimism Track
+- [ ] **Creating NFTs with Royalties** — OpenZeppelin `ERC-721` and `ERC-2981` (`royaltyInfo` advisory behavior, bounds, rounding)
+
+## 2. Intentionally Skipped on CryptoZombies
+
+- **Deploying & Testing DApps with Truffle** — archived/sunset tooling (using Foundry instead)
+- **Optimism: Testing and Deploying Your Smart Contracts** — duplicates existing Foundry setup
+- **zkSync (Beginner)** — legacy Node.js / Rinkeby tutorial (read EraVM differences directly instead)
+- **TRON: Decentralize the web** — `tronbox` / `tronweb` setup only (read TVM vs EVM differences instead)
+- **Mastering the NEO Blockchain** — C# and Node.js CLI (non-EVM)
+- **MultiversX (Rust)** — framework-specific storage/macros that do not transfer cleanly to Solana
+- **Building an NFT-Based Squid Game in ink! (Polkadot)** — `ink!` contract macros rather than Solana's account model
+
+## 3. Next After CryptoZombies
+
+- [ ] **OpenZeppelin Ethernaut** — reproduce exploits and invariants with Foundry (`forge test -vv`, fuzzing, stateful handlers)
+- [ ] **Solana & Rust Track** — core chapters of *The Rust Programming Language* + `coral-xyz/sealevel-attacks` (signer, owner, PDA, account confusion, CPI checks)
+
